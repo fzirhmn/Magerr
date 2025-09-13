@@ -262,7 +262,7 @@ export default function ProcrastinatorsJournal() {
 
               <div className="pt-4 border-t border-gray-200">
                 <div className="text-sm font-medium text-gray-700 mb-2">Daily Goal</div>
-                <Progress value={Math.min((getTotalProcrastination() / 120) * 100, 100)} className="h-2" />
+                <Progress value={Math.min((getTotalProcrastination() / 7200) * 100, 100)} className="h-2" />
                 <div className="text-xs text-gray-500 mt-1">2 hours of "productive" procrastination</div>
               </div>
             </CardContent>
