@@ -238,7 +238,9 @@ export default function ProcrastinatorsJournal() {
             <CardContent className="space-y-6">
               <div className="text-center">
                 <div className="text-3xl font-light text-gray-900 mb-1">
-                  {Math.floor(getTotalProcrastination() / 60)}h {getTotalProcrastination() % 60}m
+                  {Math.floor(getTotalProcrastination() / 3600)}h{' '}
+                  {Math.floor((getTotalProcrastination() % 3600) / 60)}m{' '}
+                  {getTotalProcrastination() % 60}s
                 </div>
                 <div className="text-sm text-gray-600">Total Time</div>
               </div>
@@ -252,7 +254,8 @@ export default function ProcrastinatorsJournal() {
 
               <div className="text-center">
                 <div className="text-2xl font-medium text-gray-900 mb-1">
-                  {getAverageSession()}m
+                  {Math.floor((getAverageSession() % 3600) / 60)}m{' '}
+                  {getAverageSession() % 60}s
                 </div>
                 <div className="text-sm text-gray-600">Average</div>
               </div>
@@ -300,7 +303,9 @@ export default function ProcrastinatorsJournal() {
                     </div>
                     <div className="text-right">
                       <div className="font-medium text-gray-900">
-                        {Math.floor(session.duration / 3600)}h {Math.floor((session.duration % 3600) / 60)}m {session.duration % 60}s
+                        {Math.floor(session.duration / 3600)}h{' '}
+                        {Math.floor((session.duration % 3600) / 60)}m{' '}
+                        {session.duration % 60}s
                       </div>
                       <Badge variant="secondary" className="text-xs">
                         {session.mood}

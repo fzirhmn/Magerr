@@ -38,7 +38,7 @@ model ProcrastinationSession {
   id              String   @id @default(cuid())
   startTime       DateTime
   endTime         DateTime?
-  duration        Int?     // in minutes
+  duration        Int?
   taskDescription String?
   mood            String?  // e.g., "guilty", "relaxed", "anxious", "creative"
   createdAt       DateTime @default(now())

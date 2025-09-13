@@ -64,7 +64,7 @@ export async function POST(request: NextRequest) {
       data: {
         startTime,
         endTime,
-        duration: Math.floor(duration / 60), // Convert to minutes
+        duration,
         taskDescription: taskDescription || 'Untitled Procrastination',
         mood: mood || 'Unknown'
       }
