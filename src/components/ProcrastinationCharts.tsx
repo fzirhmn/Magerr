@@ -24,8 +24,8 @@ const COLORS = ['#6366F1', '#8B5CF6', '#A78BFA', '#C4B5FD', '#DDD6FE', '#EDE9FE'
 export default function ProcrastinationCharts({ stats }: ChartsProps) {
   // Prepare data for 7-day chart
   const weekData = stats.last7Days.map(day => ({
-    name: new Date(day.date).toLocaleDateString('en', { weekday: 'short' }),
-    duration: Math.round(day.totalDuration / 60 * 10) / 10, // Convert to hours with 1 decimal
+    name: new Date(day.date).toLocaleDateString('en', { weekday: 'short', timeZone: 'Asia/Jakarta' }),
+    duration: Math.round((day.totalDuration / 3600) * 10) / 10,
     sessions: day.sessionCount
   }))
 

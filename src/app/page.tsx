@@ -332,14 +332,35 @@ export default function ProcrastinatorsJournal() {
             <div className="text-center">
               <h3 className="text-lg font-medium text-gray-900 mb-2">Today's Insight</h3>
               <p className="text-gray-700">
-                {getSessions().length > 0 
-                  ? `You've spent ${getTotalProcrastination()} minutes procrastinating across ${stats?.sessionCount} sessions today. `
-                  : "Ready to start tracking your procrastination journey?"}
-                {getAverageSession() > 30 && getSessions().length > 0 
-                  ? " Your sessions are getting longer - you might be in deep focus mode." 
-                  : getSessions().length > 0 
-                  ? " Nice short sessions - you're taking productive breaks." 
-                  : ""}
+                {(() => {
+                  const sessions = getSessions();
+                  
+                  if (sessions.length === 0) {
+                    return "Ready to start tracking your procrastination journey?";
+                  }
+
+                  const totalSeconds = getTotalProcrastination();
+                  const hours = Math.floor(totalSeconds / 3600);
+                  const minutes = Math.floor((totalSeconds % 3600) / 60);
+
+                  let formattedDuration = "";
+                  if (hours > 0) {
+                    formattedDuration += `${hours}h `;
+                  }
+                  if (minutes > 0 || hours === 0) {
+                    formattedDuration += `${minutes}m`;
+                  }
+                  
+                  let message = `You've spent ${formattedDuration.trim()} procrastinating across ${stats?.sessionCount} sessions today.`;
+
+                  if (getAverageSession() > 30) {
+                    message += " Your sessions are getting longer - you might be in deep focus mode.";
+                  } else {
+                    message += " Nice short sessions - you're taking productive breaks.";
+                  }
+
+                  return message;
+                })()}
               </p>
             </div>
           </CardContent>
